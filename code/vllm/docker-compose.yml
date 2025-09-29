@@ -1,0 +1,30 @@
+services:
+  vllm-api-server:
+    image: vllm/vllm-openai:v0.7.3
+    container_name: vllm_phoGPT_server
+    
+    runtime: nvidia
+    
+    environment:
+      - NVIDIA_DRIVER_CAPABILITIES=all
+    
+    ports:
+      - "8000:8000"
+      
+    command: >
+      --model vinai/PhoGPT-4B-Chat 
+      --tensor-parallel-size 1
+      --gpu-memory-utilization 0.95
+      --port 8000
+      --host 0.0.0.0
+      --enforce-eager
+      --dtype half
+      --max-model-len 4096
+
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ['6'] # Đã chỉ định chính xác GPU 1
+              capabilities: [gpu]

@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  triton-server:
+    # Docker sẽ build image từ Dockerfile trong thư mục hiện tại
+    build: .
+    container_name: triton_bge_m3_server
+    ports:
+      - "8003:8000"
+      - "8001:8001"
+      - "8002:8002"
+    volumes:
+      - .:/models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ['5']
+              capabilities: [gpu]
+    environment:
+      - LANG=C.UTF-8
+      - LC_ALL=C.UTF-8
+      - PYTHONIOENCODING=utf-8
+    command: tritonserver --model-repository=/models --model-control-mode explicit --load-model bge-m3 --http-port=8000 --grpc-port=8001 --metrics-port=8002
+    # command: tritonserver --model-repository=/models --http-port=8000 --grpc-port=8001 --metrics-port=8002
+
+# command: tritonserver --model-repository=/models --model-control-mode explicit --load-model bge-m3 --load-model seallms --http-port=8000 --grpc-port=8001 --metrics-port=8002

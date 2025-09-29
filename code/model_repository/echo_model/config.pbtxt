@@ -1,0 +1,19 @@
+name: "echo_model"
+backend: "python"
+max_batch_size: 0
+
+input [
+  {
+    name: "ECHO_INPUT"
+    data_type: TYPE_STRING
+    dims: [ -1 ]
+  }
+]
+
+output [
+  {
+    name: "ECHO_OUTPUT"
+    data_type: TYPE_INT32
+    dims: [ 1 ]
+  }
+]

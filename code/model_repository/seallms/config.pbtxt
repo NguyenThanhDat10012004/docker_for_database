@@ -1,0 +1,24 @@
+name: "seallms"
+backend: "python"
+max_batch_size: 1
+
+input [
+  {
+    name: "PROMPT"
+    data_type: TYPE_STRING
+    dims: [ 1 ]
+  }
+]
+
+output [
+  {
+    name: "GENERATED_TEXT"
+    data_type: TYPE_STRING
+    dims: [ 1 ]
+  }
+]
+
+parameters {
+  key: "infer_mode"
+  value: { string_value: "load_model" }
+}
